@@ -1,11 +1,13 @@
 [project]
 name = "fcdetect"
 version = "0.1.0"
-description = "Detect ArduPilot/PX4 flight controller firmware and board details over a serial link"
+description = "Detect ArduPilot/PX4 flight controllers, fetch the latest ArduPilot firmware, and flash the board"
 readme = "README.md"
-requires-python = ">=3.10"
+# ap-uploader (the flashing backend) uses 3.13-only typing syntax at import time.
+requires-python = ">=3.13"
 license = { text = "MIT" }
 dependencies = [
+    "ap-uploader",
     "pymavlink>=2.4.42",
     "pyserial>=3.5",
     "rich>=13.7",
@@ -29,3 +31,7 @@ packages = ["src/fcdetect"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+
+# ap-uploader is MIT-licensed but not published on PyPI; pin the commit for reproducibility.
+[tool.uv.sources]
+ap-uploader = { git = "https://github.com/skybrush-io/ap-firmware-uploader.git", rev = "d6de06dc225e23111c851d532086a02fde59c7ab" }
